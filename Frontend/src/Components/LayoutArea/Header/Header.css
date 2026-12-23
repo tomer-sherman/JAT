@@ -1,0 +1,27 @@
+.Header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 32px;
+}
+
+.Header-logo {
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.Header nav {
+    display: flex;
+    gap: 20px;
+}
+
+.Header nav a {
+    text-decoration: none;
+    opacity: 0.75;
+}
+
+.Header nav a:hover,
+.Header nav a.active {
+    opacity: 1;
+    text-decoration: underline;
+}
