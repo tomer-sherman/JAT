@@ -18,7 +18,7 @@ class ApplicationTools {
         const schema = { description: "Gets all the job applications data" };
         server.registerTool(name, schema, async () => {
             this.logTool(name)
-            return this.modelRes(await applicationService.getAll())
+            return this.modelRes(((await applicationService.getAll())).map(({description, ...rest})=>rest ))
         });
     }
 
@@ -26,7 +26,7 @@ class ApplicationTools {
         const name = "get_one_job_application";
         const schema = {
             description: "Gets one job application by its id.",
-            inputSchema: ApplicationSchema.pick({id: true}).required()
+            inputSchema: ApplicationSchema.pick({ id: true }).required()
         }
 
         server.registerTool(name, schema, async ({ id }) => {
@@ -40,7 +40,7 @@ class ApplicationTools {
         const name = "add_one_job_application";
         const schema = {
             description: "Add one job application after user confirms he applied.",
-            inputSchema: ApplicationSchema.omit({id: true, applied_at: true, updated_at: true})
+            inputSchema: ApplicationSchema.omit({ id: true, applied_at: true, updated_at: true })
         }
 
         server.registerTool(name, schema, async (app) => {
@@ -55,7 +55,7 @@ class ApplicationTools {
         const name = "update_one_job_application";
         const schema = {
             description: "Update one existing job application by its id. Send only the fields that should change, omitted fields keep their current value. Send null to clear an optional field.",
-            inputSchema: ApplicationSchema.omit({applied_at: true, updated_at: true}).partial().required({id: true})
+            inputSchema: ApplicationSchema.omit({ applied_at: true, updated_at: true }).partial().required({ id: true })
         }
 
         server.registerTool(name, schema, async (changes) => {
@@ -73,7 +73,7 @@ class ApplicationTools {
         const name = "delete_one_job_application";
         const schema = {
             description: "Permanently delete one job application by its id, after user confirms the deletion. Returns the deleted application.",
-            inputSchema: ApplicationSchema.pick({id: true}).required()
+            inputSchema: ApplicationSchema.pick({ id: true }).required()
         }
 
         server.registerTool(name, schema, async ({ id }) => {

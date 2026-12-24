@@ -11,6 +11,8 @@ class AppConfig {
     public readonly mysqlUser = process.env.MYSQL_USER || "root";
     public readonly mysqlPassword = process.env.MYSQL_PASSWORD || "";
     public readonly mysqlDatabase = process.env.MYSQL_DATABASE || undefined;
+
+    public readonly mcpSecret = process.env.MCP_SECRET!;
 }
 
 export const appConfig = new AppConfig();

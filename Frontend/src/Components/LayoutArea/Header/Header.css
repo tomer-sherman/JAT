@@ -2,26 +2,71 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 16px 32px;
+    gap: 16px;
+    height: var(--header-height);
+    max-width: calc(var(--content) + 2 * var(--gutter));
+    margin: 0 auto;
+    padding: 0 var(--gutter);
 }
 
 .Header-logo {
-    font-weight: 700;
-    font-size: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-matrix);
+    font-weight: 500;
+    font-size: 26px;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
 }
 
+/* Its own dark plate keeps the links readable over the heat field */
 .Header nav {
     display: flex;
-    gap: 20px;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgb(12 8 22 / 0.88);
 }
 
 .Header nav a {
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-weight: 500;
+    color: var(--ink-soft);
     text-decoration: none;
-    opacity: 0.75;
+    transition: color 0.2s, background-color 0.2s;
 }
 
-.Header nav a:hover,
+.Header nav a:hover {
+    color: var(--ink);
+}
+
 .Header nav a.active {
-    opacity: 1;
-    text-decoration: underline;
+    color: var(--ink);
+    background: var(--plate-raised);
+}
+
+/* The open compare panel moves the page content to the left edge, so the logo follows */
+@media (min-width: 901px) {
+    .Layout:has(.with-panel) .Header {
+        max-width: none;
+        padding-left: 20px;
+    }
+}
+
+@media (max-width: 620px) {
+    .Header-logo {
+        gap: 8px;
+        font-size: 19px;
+        white-space: normal;
+        max-width: 150px;
+    }
+
+    .Header nav a {
+        padding: 6px 11px;
+        font-size: 14px;
+    }
 }

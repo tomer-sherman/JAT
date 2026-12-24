@@ -5,20 +5,26 @@ import { appConfig } from "./utils/app-config";
 import { healthController } from "./controllers/health-controller";
 import { errorMiddleware } from "./middleware/error-middleware";
 import { applicationMcp } from "./applications-mcp/application-mcp";
+import { appsController } from "./controllers/application-controller";
+import { updatedGhostedApplications } from "./startup/update-ghosted";
+import { mcpProtector } from "./middleware/mcp-protector";
 
 class App {
 
     public run(): void {
         const server = express();
 
+        updatedGhostedApplications();
+
         server.use(cors({ origin: appConfig.frontendUrl }));
         server.use(express.json());
 
         // Mcp server
-        server.use("/mcp", applicationMcp.handleRequest);
+        server.use("/mcp", mcpProtector.verifyTokenHeader ,applicationMcp.handleRequest);
 
         // Routes
         server.use(healthController.router);
+        server.use(appsController.router)
 
         // Errors
         server.use(errorMiddleware.routeNotFound);

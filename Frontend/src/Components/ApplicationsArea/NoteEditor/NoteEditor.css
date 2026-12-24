@@ -1,0 +1,161 @@
+.NoteEditor {
+    --state: var(--line-strong);
+    flex: none;
+    margin-top: 20px;
+}
+
+/* A note is hot while it is unsaved, and cools down once it is stored */
+.NoteEditor.saved { --state: var(--heat-1); }
+.NoteEditor.changed { --state: var(--heat-4); }
+.NoteEditor.saving { --state: var(--heat-2); }
+.NoteEditor.failed { --state: var(--heat-3); }
+
+.NoteEditor-paper {
+    position: relative;
+    overflow: hidden;
+    border: 2px solid transparent;
+    border-radius: 16px;
+    background:
+        linear-gradient(var(--plate-raised), var(--plate-raised)) padding-box,
+        linear-gradient(var(--line-strong), var(--line-strong)) border-box;
+    isolation: isolate;
+}
+
+.NoteEditor-paper:focus-within {
+    background:
+        linear-gradient(var(--plate-raised), var(--plate-raised)) padding-box,
+        var(--heat) border-box;
+}
+
+/* Dotted paper, in the same dot matrix as the heat field. The heat rises from the bottom edge. */
+.NoteEditor-paper::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--heat) 0 0 / 200% 100%;
+    mask:
+        radial-gradient(circle, #000 1.5px, transparent 2px) 0 100% / 9px 9px,
+        linear-gradient(to top, #000, rgb(0 0 0 / 0.1) 75%);
+    mask-composite: intersect;
+    opacity: 0.3;
+    transition: opacity 0.5s, background-position 0.9s var(--ease-out);
+}
+
+.NoteEditor-paper:focus-within::before {
+    background-position: 60% 0;
+    opacity: 0.6;
+}
+
+.NoteEditor.saving .NoteEditor-paper::before {
+    background-image: linear-gradient(90deg, var(--heat-1) 30%, var(--heat-3), var(--heat-5), var(--heat-3), var(--heat-1) 70%);
+    background-size: 300% 100%;
+    opacity: 0.9;
+    animation: NoteEditor-sweep 1s linear infinite;
+}
+
+@keyframes NoteEditor-sweep {
+    from { background-position: 100% 0; }
+    to { background-position: 0 0; }
+}
+
+/* Grows with the note, up to a limit that leaves room for the job description */
+.NoteEditor textarea {
+    display: block;
+    width: 100%;
+    field-sizing: content;
+    min-height: 88px;
+    max-height: 32vh;
+    padding: 12px 16px 4px;
+    border: 0;
+    font: inherit;
+    line-height: 1.65;
+    color: inherit;
+    background: transparent;
+    resize: none;
+}
+
+/* The paper's heat border shows the focus */
+.NoteEditor textarea:focus-visible {
+    outline: none;
+}
+
+.NoteEditor textarea::placeholder {
+    color: var(--ink-soft);
+    opacity: 1;
+}
+
+.NoteEditor-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 52px;
+    padding: 4px 8px 8px 6px;
+}
+
+/* Its own plate keeps the dots away from the text */
+.NoteEditor-state {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 4px 12px 4px 10px;
+    border-radius: 999px;
+    background: var(--plate-raised);
+    font-size: 14px;
+    color: var(--ink-soft);
+}
+
+.NoteEditor-state::before {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--state);
+    transition: background-color 0.6s;
+}
+
+.NoteEditor.changed .NoteEditor-state::before,
+.NoteEditor.saving .NoteEditor-state::before {
+    animation: NoteEditor-glow 1.6s ease-in-out infinite;
+}
+
+.NoteEditor.failed .NoteEditor-state {
+    color: var(--ink);
+}
+
+@keyframes NoteEditor-glow {
+    50% { box-shadow: 0 0 10px 2px var(--state); }
+}
+
+.NoteEditor-footer button {
+    min-height: 36px;
+    padding: 0 16px;
+    font-size: 15px;
+    animation: NoteEditor-pop 0.4s var(--ease-out);
+}
+
+.NoteEditor-footer button:disabled {
+    opacity: 1;
+    filter: saturate(0.55) brightness(0.8);
+}
+
+@keyframes NoteEditor-pop {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+}
+
+/* On a phone the panel is already split in two, so the note stays compact */
+@media (max-width: 900px) {
+    .NoteEditor {
+        margin-top: 12px;
+    }
+
+    .NoteEditor textarea {
+        min-height: 60px;
+        max-height: 16vh;
+    }
+}

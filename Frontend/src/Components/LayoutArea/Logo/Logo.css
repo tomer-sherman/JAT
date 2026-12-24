@@ -1,0 +1,26 @@
+.Logo {
+    flex: none;
+    width: 36px;
+    height: 36px;
+}
+
+/* The dots warm up from the cold tail to the hot tip, on load and on hover */
+.Logo circle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: Logo-ignite 0.7s var(--ease-out) backwards;
+    animation-delay: calc(var(--step) * 90ms);
+}
+
+a:hover > .Logo circle {
+    animation-name: Logo-pulse;
+}
+
+@keyframes Logo-ignite {
+    from { transform: scale(0); }
+    60% { transform: scale(1.25); }
+}
+
+@keyframes Logo-pulse {
+    40% { transform: scale(1.35); }
+}

@@ -1,3 +1,40 @@
+/* Colors follow a thermal scale: cold blue, violet, pink, orange, white-hot yellow. */
+:root {
+    color-scheme: dark;
+
+    --void: #0c0816;
+    --plate: #151022;
+    --plate-raised: #211934;
+    --line: #30264a;
+    --line-strong: #7f719f;
+    --ink: #f5f1ff;
+    --ink-soft: #b8aecd;
+
+    --heat-1: #5c7cff;
+    --heat-2: #b03cff;
+    --heat-3: #ff2d78;
+    --heat-4: #ff7a2f;
+    --heat-5: #ffd84a;
+    --heat: linear-gradient(90deg, var(--heat-1), var(--heat-2), var(--heat-3), var(--heat-4), var(--heat-5));
+    --hot: linear-gradient(100deg, #ff5c8f, var(--heat-4) 55%, var(--heat-5));
+    --on-hot: #1c0713;
+
+    --status-applied: #5c86ff;
+    --status-interview: #ff6a3d;
+    --status-offer: #ffd84a;
+    --status-rejected: #9087a6;
+    --status-ghosted: #6fa3ad;
+
+    --font-text: "IBM Plex Sans Hebrew", system-ui, "Segoe UI", sans-serif;
+    --font-matrix: "Handjet Variable", "IBM Plex Sans Hebrew", system-ui, sans-serif;
+
+    --header-height: 76px;
+    --gutter: clamp(16px, 4vw, 48px);
+    --content: 1240px;
+    --panel-width: 72vw;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 * {
     box-sizing: border-box;
 }
@@ -10,11 +47,120 @@ body,
 }
 
 body {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    color: #1f2328;
-    background: #f6f8fa;
+    font-family: var(--font-text);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--void);
+    scrollbar-color: var(--line-strong) transparent;
+}
+
+h1 {
+    margin: 0;
+    font-family: var(--font-matrix);
+    font-weight: 500;
+    font-size: clamp(48px, 6.4vw, 84px);
+    line-height: 0.88;
+    text-wrap: balance;
 }
 
 a {
     color: inherit;
+}
+
+button,
+input {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+::selection {
+    color: var(--on-hot);
+    background: var(--heat-4);
+}
+
+:focus-visible {
+    outline: 2px solid var(--heat-5);
+    outline-offset: 3px;
+}
+
+/* Shared buttons */
+.button-hot,
+.button-quiet {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 18px;
+    border-radius: 999px;
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.button-hot {
+    border: 0;
+    color: var(--on-hot);
+    background: var(--hot);
+    background-size: 200% 100%;
+    transition: background-position 0.5s var(--ease-out), box-shadow 0.3s;
+}
+
+.button-hot:hover {
+    background-position: 100% 0;
+    box-shadow: 0 6px 28px -8px var(--heat-3);
+}
+
+.button-hot:disabled {
+    opacity: 0.65;
+    cursor: progress;
+}
+
+.button-quiet {
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.button-quiet:hover {
+    border-color: var(--ink-soft);
+    background: var(--plate-raised);
+}
+
+/* Pages without the heat field start below the header, which floats over the page */
+.page {
+    width: 100%;
+    max-width: calc(var(--content) + 2 * var(--gutter));
+    margin: 0 auto;
+    padding: calc(var(--header-height) + 56px) var(--gutter) 64px;
+}
+
+/* Error toasts */
+.iziToast.iziToast-color-red {
+    border: 1px solid var(--heat-3);
+    background: #35102a;
+}
+
+.iziToast.iziToast-color-red .iziToast-title,
+.iziToast.iziToast-color-red .iziToast-message {
+    font-family: var(--font-text);
+    color: var(--ink);
+}
+
+.iziToast.iziToast-color-red > .iziToast-close,
+.iziToast.iziToast-color-red .iziToast-icon {
+    filter: invert(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
 }

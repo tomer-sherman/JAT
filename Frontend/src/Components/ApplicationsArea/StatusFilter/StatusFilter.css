@@ -1,0 +1,44 @@
+.StatusFilter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.StatusFilter button {
+    --tone: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    background: var(--plate);
+    transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+
+.StatusFilter .applied { --tone: var(--status-applied); }
+.StatusFilter .interview { --tone: var(--status-interview); }
+.StatusFilter .offer { --tone: var(--status-offer); }
+.StatusFilter .rejected { --tone: var(--status-rejected); }
+.StatusFilter .ghosted { --tone: var(--status-ghosted); }
+
+.StatusFilter-count {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--tone);
+}
+
+.StatusFilter button:hover {
+    color: var(--ink);
+    border-color: var(--tone);
+}
+
+.StatusFilter button[aria-pressed="true"] {
+    color: var(--ink);
+    border-color: var(--tone);
+    background: color-mix(in oklab, var(--tone) 20%, var(--plate));
+}

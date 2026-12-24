@@ -1,0 +1,206 @@
+@property --turn {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+/* The rows are grids, so they can fold into cards when the list gets narrow */
+.ApplicationTable,
+.ApplicationTable tbody {
+    display: grid;
+    gap: 8px;
+}
+
+.ApplicationTable thead {
+    display: block;
+}
+
+.ApplicationTable tr {
+    display: grid;
+    grid-template-columns: minmax(0, 2.6fr) minmax(0, 1.1fr) 132px 112px 118px 104px;
+    align-items: center;
+    column-gap: 20px;
+    padding: 0 20px;
+}
+
+.ApplicationTable th,
+.ApplicationTable td {
+    min-width: 0;
+    padding: 0;
+    text-align: left;
+}
+
+.ApplicationTable th {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-soft);
+}
+
+.ApplicationTable th:last-child {
+    visibility: hidden;
+}
+
+.ApplicationTable tbody tr {
+    --pointer-x: 50%;
+    position: relative;
+    min-height: 80px;
+    scroll-margin-block: 16px;
+    padding-block: 14px;
+    border: 1px solid transparent;
+    border-radius: 16px;
+    background: var(--plate);
+    isolation: isolate;
+    animation: ApplicationTable-rise 0.6s var(--ease-out) backwards;
+    animation-delay: calc(var(--order) * 45ms);
+}
+
+@keyframes ApplicationTable-rise {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+}
+
+/* Warmth under the pointer */
+.ApplicationTable tbody tr::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 15px;
+    background: radial-gradient(
+        260px 130px at var(--pointer-x) 100%,
+        rgb(255 122 47 / 0.42),
+        rgb(255 45 120 / 0.28) 40%,
+        rgb(92 124 255 / 0.14) 75%,
+        transparent
+    );
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.ApplicationTable tbody tr:hover::before {
+    opacity: 1;
+}
+
+/* The open application gets a heat border that keeps turning */
+.ApplicationTable tbody tr.selected {
+    background:
+        linear-gradient(var(--plate-raised), var(--plate-raised)) padding-box,
+        conic-gradient(from var(--turn), var(--heat-1), var(--heat-2), var(--heat-3), var(--heat-4), var(--heat-5), var(--heat-3), var(--heat-1)) border-box;
+    border-width: 2px;
+    animation: ApplicationTable-turn 5s linear infinite;
+}
+
+@keyframes ApplicationTable-turn {
+    to { --turn: 360deg; }
+}
+
+.ApplicationTable-title {
+    display: grid;
+    justify-items: start;
+}
+
+.ApplicationTable-company {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.ApplicationTable-role {
+    color: var(--ink-soft);
+    overflow-wrap: anywhere;
+}
+
+.ApplicationTable-date time::first-letter {
+    text-transform: uppercase;
+}
+
+.ApplicationTable-date time {
+    display: inline-block;
+}
+
+.ApplicationTable-posting {
+    color: var(--ink-soft);
+}
+
+.ApplicationTable-posting a {
+    position: relative;
+    z-index: 1;
+    padding: 8px 0;
+    color: var(--ink);
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 4px;
+}
+
+.ApplicationTable-posting a:hover {
+    text-decoration-color: var(--heat-4);
+}
+
+.ApplicationTable-cv {
+    justify-self: end;
+}
+
+.ApplicationTable button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+}
+
+.ApplicationTable button:focus-visible {
+    outline: none;
+}
+
+.ApplicationTable button:focus-visible::after {
+    outline: 2px solid var(--heat-5);
+    outline-offset: 2px;
+}
+
+.ApplicationTable tr:hover button,
+.ApplicationTable tr.selected button {
+    border-color: transparent;
+    color: var(--on-hot);
+    background: var(--hot);
+}
+
+/* Narrow list: a phone, or the compare panel is open */
+@container (max-width: 940px) {
+    .ApplicationTable thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .ApplicationTable tbody tr {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 10px 16px;
+        padding: 16px 18px;
+    }
+
+    .ApplicationTable-title {
+        grid-column: 1 / -1;
+    }
+
+    .ApplicationTable-location {
+        display: none;
+    }
+
+    .ApplicationTable-date {
+        justify-self: end;
+        color: var(--ink-soft);
+    }
+}
+
+@container (max-width: 380px) {
+    .ApplicationTable-company {
+        font-size: 17px;
+    }
+
+    .ApplicationTable-role {
+        font-size: 15px;
+    }
+}

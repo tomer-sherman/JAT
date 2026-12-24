@@ -13,6 +13,7 @@ CREATE TABLE IF NOT EXISTS applications (
     resume_path  VARCHAR(1024) NULL, -- local file path to the resume PDF (e.g. C:\Users\...\resume.pdf)
     applied_at   TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at   TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    notes        TEXT          NULL,
 
     PRIMARY KEY (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

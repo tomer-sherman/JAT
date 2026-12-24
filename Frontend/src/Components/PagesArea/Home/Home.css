@@ -1,0 +1,129 @@
+.Home-hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 360px;
+    padding: calc(var(--header-height) + 24px) 0 40px;
+}
+
+.Home-content {
+    position: relative;
+    width: 100%;
+    max-width: calc(var(--content) + 2 * var(--gutter));
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+}
+
+.Home-hero h1 {
+    max-width: 8.5em;
+    animation: Home-focus 0.9s var(--ease-out) backwards;
+}
+
+.Home-hero p {
+    min-height: 1.5em;
+    margin: 14px 0 0;
+    font-size: 18px;
+    color: var(--ink-soft);
+    animation: Home-focus 0.9s 0.12s var(--ease-out) backwards;
+}
+
+@keyframes Home-focus {
+    from {
+        opacity: 0;
+        filter: blur(10px);
+        transform: translateY(12px);
+    }
+}
+
+/* The list folds by its own width, so it also reacts to the open panel */
+.Home-list {
+    container-type: inline-size;
+    padding-bottom: 48px;
+}
+
+.Home-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.Home-tools input {
+    flex: 1 1 260px;
+    max-width: 340px;
+    height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--plate);
+}
+
+.Home-tools input::placeholder {
+    color: var(--ink-soft);
+    opacity: 1;
+}
+
+.Home-tools input:focus-visible {
+    border-color: transparent;
+    outline-offset: 0;
+}
+
+.Home-message {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 24px;
+    padding: 28px;
+    border-radius: 16px;
+    background: var(--plate);
+}
+
+.Home-message p {
+    flex: 1 1 280px;
+    max-width: 60ch;
+    margin: 0;
+}
+
+.Home-loading {
+    display: grid;
+    gap: 8px;
+}
+
+.Home-loading i {
+    height: 80px;
+    border-radius: 16px;
+    background: linear-gradient(100deg, var(--plate) 40%, rgb(176 60 255 / 0.35), rgb(255 45 120 / 0.35), var(--plate) 60%) 100% 0 / 300% 100%;
+    animation: Home-scan 1.6s linear infinite;
+}
+
+@keyframes Home-scan {
+    to { background-position: 0 0; }
+}
+
+@container (max-width: 940px) {
+    .Home-tools input {
+        max-width: none;
+    }
+}
+
+/* The open panel covers the right side, so the list moves into what is left */
+@media (min-width: 901px) {
+    .Home.with-panel .Home-content {
+        width: calc(100vw - var(--panel-width) - 12px);
+        margin: 0;
+        padding-inline: 20px;
+    }
+
+    .Home.with-panel h1 {
+        font-size: clamp(38px, 3.6vw, 56px);
+    }
+}
+
+@media (max-width: 760px) {
+    .Home-hero {
+        min-height: 400px;
+        padding-bottom: 28px;
+    }
+}

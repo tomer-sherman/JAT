@@ -1,13 +1,16 @@
-import { NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
+import { Logo } from "../Logo/Logo";
 import "./Header.css";
 
 export function Header() {
     return (
         <div className="Header">
-            <span className="Header-logo">FullStack Template</span>
+            <Link to="/home" className="Header-logo">
+                <Logo />
+                <span>Job Application Tracker</span>
+            </Link>
             <nav>
-                <NavLink to="/home">Home</NavLink>
-                <NavLink to="/health">Health</NavLink>
+                <NavLink to="/home">Applications</NavLink>
             </nav>
         </div>
     );
