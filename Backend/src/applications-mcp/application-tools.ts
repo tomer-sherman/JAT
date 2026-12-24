@@ -6,7 +6,10 @@ class ApplicationTools {
 
     public registerTools(server: McpServer): void {
         this.regGetAll(server);
-        this.addOne(server)
+        this.getOne(server);
+        this.addOne(server);
+        this.updateOne(server);
+        this.deleteOne(server);
     }
 
     private regGetAll(server: McpServer): void {
@@ -17,6 +20,20 @@ class ApplicationTools {
             this.logTool(name)
             return this.modelRes(await applicationService.getAll())
         });
+    }
+
+    private getOne(server: McpServer): void {
+        const name = "get_one_job_application";
+        const schema = {
+            description: "Gets one job application by its id.",
+            inputSchema: ApplicationSchema.pick({id: true}).required()
+        }
+
+        server.registerTool(name, schema, async ({ id }) => {
+            this.logTool(name);
+            return this.modelRes(await applicationService.getOne(id))
+        })
+
     }
 
     private addOne(server: McpServer): void {
@@ -30,6 +47,42 @@ class ApplicationTools {
             this.logTool(name);
             const model = new ApplicationModel(app as any)
             return this.modelRes(await applicationService.addApplication(model))
+        })
+
+    }
+
+    private updateOne(server: McpServer): void {
+        const name = "update_one_job_application";
+        const schema = {
+            description: "Update one existing job application by its id. Send only the fields that should change, omitted fields keep their current value. Send null to clear an optional field.",
+            inputSchema: ApplicationSchema.omit({applied_at: true, updated_at: true}).partial().required({id: true})
+        }
+
+        server.registerTool(name, schema, async (changes) => {
+            this.logTool(name);
+
+            // The service updates all columns, so merge the changes into the existing application:
+            const existing = await applicationService.getOne(changes.id);
+            const model = new ApplicationModel({ ...existing, ...changes } as ApplicationModel)
+            return this.modelRes(await applicationService.updateApp(model))
+        })
+
+    }
+
+    private deleteOne(server: McpServer): void {
+        const name = "delete_one_job_application";
+        const schema = {
+            description: "Permanently delete one job application by its id, after user confirms the deletion. Returns the deleted application.",
+            inputSchema: ApplicationSchema.pick({id: true}).required()
+        }
+
+        server.registerTool(name, schema, async ({ id }) => {
+            this.logTool(name);
+
+            // Throws not found if there is no such application:
+            const app = await applicationService.getOne(id);
+            await applicationService.deleteById(id);
+            return this.modelRes({ deleted: app })
         })
 
     }

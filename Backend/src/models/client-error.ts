@@ -1,13 +1,12 @@
 import { StatusCode } from "./enums";
 
-export class ClientError {
+export class ClientError extends Error {
 
     public readonly status: StatusCode;
-    public readonly message: string;
 
     public constructor(status: StatusCode, message: string) {
+        super(message);
         this.status = status;
-        this.message = message;
     }
 
 }
