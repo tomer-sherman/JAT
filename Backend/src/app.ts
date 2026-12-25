@@ -11,10 +11,10 @@ import { mcpProtector } from "./middleware/mcp-protector";
 
 class App {
 
-    public run(): void {
+    public async run(): Promise<void> {
         const server = express();
 
-        updatedGhostedApplications();
+        await updatedGhostedApplications();
 
         server.use(cors({ origin: appConfig.frontendUrl }));
         server.use(express.json());
